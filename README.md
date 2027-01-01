@@ -5,7 +5,8 @@
 - Anyone can submit a valid HTTP or HTTPS URL without creating an account.
 - The service creates an 11-character, URL-safe random code.
 - Opening `/{code}` redirects to the original destination and atomically increments its click counter.
-- A link can optionally expire later; links created in this MVP do not expire.
+- A link can be set to expire after 1, 7, or 30 days, or never expire.
+- The home page shows up to five links created during the current browser session.
 
 The first implementation is one Next.js service backed by PostgreSQL. That is deliberate: build and understand the create/redirect path first, then add the distributed pieces without changing its public behavior. A PostgreSQL unique constraint is the collision backstop; the app retries a rare collision. Click counts are atomic, but each redirect currently writes to PostgreSQL, so this is not the final high-throughput design.
 
@@ -25,7 +26,7 @@ The first implementation is one Next.js service backed by PostgreSQL. That is de
 
 ## Next steps
 
-1. Add expiration and a link listing page.
-2. Add rate limiting and abuse reporting before opening the service to public traffic.
-3. Add Redis lookup caching, then move click events to a queue and analytics worker.
-4. Add accounts, custom domains, deployment, and load testing when the MVP behavior is stable.
+1. Add rate limiting and abuse reporting before opening the service to public traffic.
+2. Add Redis lookup caching, then move click events to a queue and analytics worker.
+3. Add accounts and a private, persistent link dashboard.
+4. Add custom domains, deployment, and load testing when the MVP behavior is stable.
